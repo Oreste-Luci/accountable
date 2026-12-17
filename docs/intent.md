@@ -51,6 +51,7 @@ The look follows Accountable's brand guidelines, which take priority over any ge
 - Every change is kept: it's still there after a browser refresh, and every time the app starts it shows every change made before.
 - One documented command resets the data to the sample data, to start again from scratch. It asks for confirmation first, since it wipes every change; the tests can skip the question.
 - Before the first run, Node.js and uv need installing once; `docs/STATUS.md` lists those steps plainly. After that, it's the one command.
+- It works in the current versions of the common desktop browsers: Chrome, Edge, Brave, Firefox and Safari.
 - It stays quick with a few thousand organizations, contacts and deals; simple pagination in the tables is fine.
 - Not in the MVP: sign-in, user accounts or several users; a dark mode or a layout for phones; AI features; email, calendar or phone integrations; currencies other than US dollars; reports beyond the dashboard; tags or custom fields; changing the pipeline stages; importing or exporting data.
 
@@ -63,7 +64,7 @@ The look follows Accountable's brand guidelines, which take priority over any ge
 5. An activity or follow-up logged on a contact or deal appears in its timeline, newest first (a deal's activities in its main contact's timeline too), and so does an entry for each change of stage. Follow-ups show on the dashboard as upcoming or overdue until they're marked done.
 6. The dashboard's figures match the data, and they reflect a deal marked won or a new follow-up.
 7. Every screen is sharp, modern and professional, and follows the brand. The dashboard is visually stunning, with a line chart, a bar chart and a visual of the pipeline.
-8. Before it's called done, someone has used it end to end in a real browser, the way a salesperson would: every section and every action above, each screen checked by eye, with no errors in the browser's console. Passing tests is necessary, but it isn't enough.
+8. Before it's called done, someone has used it end to end in a real browser, the way a salesperson would: every section and every action above, each screen checked by eye, with no errors in the browser's console. Each screen has also been opened and tried in Chrome, Edge, Brave, Firefox and Safari. Passing tests is necessary, but it isn't enough.
 
 ## Open questions
 
