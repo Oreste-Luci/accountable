@@ -1,0 +1,32 @@
+.box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 240px;
+  min-height: 39px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--muted);
+  box-shadow: var(--shadow);
+}
+
+.box:focus-within {
+  box-shadow: var(--focus);
+}
+
+.box input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  color: var(--midnight);
+  outline: none;
+  box-shadow: none;
+}
+
+.box input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}

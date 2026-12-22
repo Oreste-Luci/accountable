@@ -1,0 +1,53 @@
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 190px;
+  gap: 16px;
+}
+
+.empty {
+  color: var(--muted);
+}
+
+/* As tall as the funnel, so each stage lines up with its band. */
+.list {
+  display: grid;
+  grid-template-rows: repeat(5, 1fr);
+  height: 260px;
+}
+
+.list > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.list > div + div {
+  border-top: 1px solid var(--line);
+}
+
+.list dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.list dd {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.share {
+  margin-left: 4px;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 400;
+}

@@ -1,0 +1,37 @@
+.list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+}
+
+.list li + li {
+  border-top: 1px solid var(--line);
+}
+
+.main {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.main a {
+  color: var(--midnight);
+}
+
+.detail {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.aside {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+}
+
+.empty {
+  padding: 8px 0 4px;
+  color: var(--muted);
+}

@@ -1,0 +1,5 @@
+button.filter {
+  width: 170px;
+  border-color: transparent;
+  background: var(--well);
+}

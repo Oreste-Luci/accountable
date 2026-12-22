@@ -1,0 +1,28 @@
+.box {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1.5px var(--control);
+}
+
+.alert {
+  box-shadow: inset 0 0 0 1.5px var(--raspberry);
+}
+
+.box:focus-visible {
+  box-shadow: var(--focus);
+}
+
+.box[data-state='checked'] {
+  background: var(--sea-green);
+  color: var(--midnight);
+  box-shadow: none;
+}
+
+.box[data-state='checked']:focus-visible {
+  box-shadow: var(--focus);
+}

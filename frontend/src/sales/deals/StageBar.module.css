@@ -1,0 +1,62 @@
+.box {
+  min-width: 0;
+}
+
+.bar {
+  display: flex;
+  gap: 2px;
+  height: 12px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: rgba(205, 216, 219, 0.14);
+}
+
+.bar span {
+  flex: 0 1 0;
+  min-width: 2px;
+  transition: flex-grow 0.2s;
+}
+
+.legend {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  gap: 4px 10px;
+  margin-top: 12px;
+}
+
+.legend dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--sea-mist);
+  font-size: 12px;
+}
+
+.legend dd {
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.narrow {
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 16px;
+}
+
+.narrow > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.narrow dt {
+  gap: 8px;
+  font-size: 12.5px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}

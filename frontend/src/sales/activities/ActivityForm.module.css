@@ -1,0 +1,14 @@
+.for {
+  color: var(--muted);
+}
+
+.for strong {
+  color: var(--midnight);
+  font-weight: 600;
+}
+
+.when {
+  display: grid;
+  grid-template-columns: 1fr 120px;
+  gap: 12px;
+}

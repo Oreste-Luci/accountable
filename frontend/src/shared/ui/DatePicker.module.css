@@ -1,0 +1,67 @@
+.placeholder {
+  color: var(--muted);
+}
+
+.popup {
+  z-index: 90;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--panel);
+  box-shadow: var(--shadow-raised);
+  font-size: 13px;
+}
+
+/* The library sets these on its own root, so they're changed there too. */
+.popup :global(.rdp-root) {
+  --rdp-accent-color: var(--cerulean-ink);
+  --rdp-accent-background-color: var(--cerulean-tint);
+  --rdp-day-height: 36px;
+  --rdp-day-width: 36px;
+  --rdp-day_button-height: 34px;
+  --rdp-day_button-width: 34px;
+  --rdp-day_button-border-radius: 9px;
+  --rdp-nav_button-height: 32px;
+  --rdp-nav_button-width: 32px;
+  --rdp-nav-height: 34px;
+  --rdp-weekday-opacity: 1;
+  --rdp-outside-opacity: 0.55;
+}
+
+.popup :global(.rdp-month_caption) {
+  padding-left: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.popup :global(.rdp-weekday) {
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.popup :global(.rdp-day_button:hover) {
+  background: var(--page);
+}
+
+.popup :global(.rdp-selected) {
+  font-size: inherit;
+}
+
+.popup :global(.rdp-selected .rdp-day_button) {
+  border-color: var(--cerulean-ink);
+  background: var(--cerulean-ink);
+  color: #fff;
+}
+
+.popup :global(.rdp-today:not(.rdp-selected)) {
+  font-weight: 700;
+}
+
+.clear {
+  width: 100%;
+  margin-top: 8px;
+  padding: 7px;
+  border-radius: 8px;
+  background: var(--well);
+  font-weight: 600;
+}

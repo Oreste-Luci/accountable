@@ -1,0 +1,19 @@
+.date {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px 8px;
+}
+
+/* On a wide screen the Late badge stays beside the date, so rows keep one height. */
+@media (min-width: 1200px) {
+  .date {
+    flex-wrap: nowrap;
+  }
+}
+
+.late {
+  color: var(--raspberry-ink);
+  font-weight: 600;
+}

@@ -1,0 +1,15 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: var(--well);
+  color: var(--midnight);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.button:hover {
+  background: var(--column);
+}

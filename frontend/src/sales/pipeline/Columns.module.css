@@ -1,0 +1,116 @@
+.open,
+.closed {
+  min-width: 0;
+  border-radius: 14px;
+}
+
+.open {
+  align-self: start;
+  padding: 12px 12px 2px;
+  background: var(--column);
+}
+
+.closed {
+  padding: 12px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.heading {
+  margin-bottom: 10px;
+  padding: 2px 2px 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+.open .heading {
+  border-color: #d5dfe2;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 26px;
+}
+
+.name h2 {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.count {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.closed .count {
+  background: var(--page);
+}
+
+.aside {
+  margin-left: auto;
+}
+
+.name .add {
+  width: 26px;
+  height: 26px;
+  background: var(--panel);
+}
+
+.period {
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.totals {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 8px;
+  margin-top: 8px;
+  font-size: 11.5px;
+}
+
+.totals dt {
+  color: var(--muted);
+}
+
+.totals dd {
+  font-size: 12px;
+  font-weight: 600;
+  text-align: right;
+}
+
+.cardSlot {
+  height: 152px;
+  margin-bottom: 10px;
+}
+
+.rowSlot {
+  height: 48px;
+  margin: 4px 0;
+}
+
+.all {
+  display: block;
+  margin-top: 8px;
+  padding: 4px;
+  font-size: 12.5px;
+  text-align: center;
+}
+
+/* A line between deals, but not above the first. */
+.closed li + li {
+  border-top: 1px solid var(--line);
+}

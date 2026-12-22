@@ -1,0 +1,157 @@
+.card,
+.row {
+  position: relative;
+  background: var(--panel);
+}
+
+.card {
+  margin-bottom: 10px;
+  padding: 14px;
+  border-radius: 14px;
+  box-shadow:
+    0 1px 2px rgba(7, 59, 76, 0.05),
+    0 4px 12px rgba(7, 59, 76, 0.04);
+}
+
+.card:hover {
+  box-shadow:
+    var(--shadow),
+    0 2px 10px rgba(7, 59, 76, 0.1);
+}
+
+.card h3,
+.row h3 {
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.link {
+  color: inherit;
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+}
+
+.link:focus-visible {
+  box-shadow: none;
+}
+
+.link:focus-visible::after {
+  box-shadow: var(--focus);
+}
+
+.organization {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.initials {
+  /* Above the link, so the full name shows when the mouse is over it. */
+  z-index: 1;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--page);
+  color: var(--midnight);
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.value {
+  margin-top: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+}
+
+.probability {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.32;
+}
+
+.bar {
+  flex: 1;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--page);
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 20px;
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+.date {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted);
+}
+
+.late {
+  color: var(--raspberry-ink);
+  font-weight: 600;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 8px;
+  align-items: baseline;
+  padding: 8px 2px;
+  border-radius: 8px;
+  font-size: 12.5px;
+}
+
+.row:hover {
+  background: var(--well);
+}
+
+.row h3 {
+  font-size: 13px;
+}
+
+.amount {
+  font-weight: 600;
+}
+
+.small {
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.small:last-child {
+  text-align: right;
+}

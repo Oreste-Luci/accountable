@@ -1,0 +1,28 @@
+.panel {
+  min-width: 0;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 23px;
+  margin-bottom: 12px;
+}
+
+.head h2 {
+  flex: none;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.aside {
+  text-align: right;
+  color: var(--muted);
+  font-size: 12px;
+}

@@ -1,0 +1,25 @@
+.blocked {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--raspberry-tint);
+  color: var(--raspberry-ink);
+  font-size: 13px;
+}
+
+.blocked ul {
+  margin-top: 6px;
+}
+
+.blocked a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.addLink {
+  color: var(--cerulean-ink);
+  font-weight: 600;
+}
+
+.addLink:hover {
+  text-decoration: underline;
+}

@@ -1,0 +1,48 @@
+.strip {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
+  padding: 16px 24px;
+  border-radius: 16px;
+  background: var(--midnight);
+  color: #fff;
+}
+
+.figures {
+  display: flex;
+  gap: 40px;
+}
+
+.figures dt {
+  color: var(--sea-mist);
+  font-size: 12px;
+}
+
+.figures dd {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.figures .expected {
+  color: var(--sea-green);
+}
+
+.late {
+  color: #f7a3b7;
+  font-size: 13px;
+}
+
+/* Leaves room for the stages' values. */
+@media (max-width: 1399px) {
+  .strip,
+  .figures {
+    gap: 28px;
+  }
+
+  .figures dd {
+    font-size: 18px;
+  }
+}

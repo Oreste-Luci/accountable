@@ -1,0 +1,43 @@
+/* Brand tokens. See "Look and feel" in docs/spec.md. */
+:root {
+  --sea-green: #06d6a0;
+  --marigold: #ffc145;
+  --coral: #f78c6b;
+  --cerulean: #118ab2;
+  --raspberry: #ef476f;
+  --midnight: #073b4c;
+  --sea-mist: #cdd8db;
+  --lost: #9fb3b9;
+
+  --page: #f0f4f5;
+  --panel: #ffffff;
+
+  --sea-green-ink: #03755a;
+  --marigold-ink: #8a5f00;
+  --coral-ink: #a64a28;
+  --cerulean-ink: #0b6a8a;
+  --raspberry-ink: #b8264a;
+  --lost-ink: #4a636b;
+  --muted: #4f6973;
+
+  --sea-green-tint: #daf9f1;
+  --marigold-tint: #fff6e3;
+  --coral-tint: #feeee9;
+  --cerulean-tint: #dbedf3;
+  --raspberry-tint: #fde3e9;
+  --raspberry-wash: #fff2f5;
+  --midnight-tint: #dae2e4;
+  --lost-tint: #f1f4f5;
+
+  --well: #f3f7f8;
+  --column: #e7eef0;
+  --line: #e3eaec;
+  --control: #7c949c;
+
+  --sans: 'Instrument Sans Variable', system-ui, sans-serif;
+  --mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  --shadow: 0 1px 2px rgba(7, 59, 76, 0.04), 0 4px 16px rgba(7, 59, 76, 0.05);
+  --shadow-raised: 0 12px 32px rgba(7, 59, 76, 0.18);
+  --focus: 0 0 0 2px var(--panel), 0 0 0 4px var(--cerulean);
+}

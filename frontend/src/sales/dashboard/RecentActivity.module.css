@@ -1,0 +1,55 @@
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+  padding: 10px 0;
+}
+
+.entry + .entry {
+  border-top: 1px solid var(--line);
+}
+
+.when {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.tag {
+  margin-right: 6px;
+}
+
+/* Squarer than the app's other badges, since it sits in a line of text. */
+.tag > span {
+  padding: 3px 7px;
+  border-radius: 6px;
+}
+
+.body {
+  overflow-wrap: anywhere;
+  font-size: 13.5px;
+}
+
+.body a {
+  color: var(--midnight);
+}
+
+.record {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.record a {
+  color: inherit;
+  font-weight: 400;
+}

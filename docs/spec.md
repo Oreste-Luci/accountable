@@ -77,7 +77,7 @@ Each requirement has an ID so tests and the status file can point at it. The suc
 ### Activities and timelines
 
 - **R24.** On a contact or deal page, "Log activity" opens a form: type (note, call, email), description (required), when it happened (defaults to now), and an optional follow-up date. The dashboard has "Log activity" too, where the form also asks which contact or deal it's for. [SC5]
-- **R25.** Activities can be edited and deleted (with a confirmation). A follow-up can be marked done or not done from the timeline and from the dashboard. On the dashboard, a ticked one stays in view until the user leaves the page, so a mistake can be undone. [SC5]
+- **R25.** Activities can be edited and deleted (with a confirmation). A follow-up can be marked done or not done from the timeline and from the dashboard. On the dashboard, a ticked one stays in view until the user leaves the page, so a mistake can be undone. Changing the follow-up date makes it not done again. [SC5]
 - **R26.** A timeline lists entries newest first, by when they happened. A contact's timeline holds the activities logged on the contact and those logged on deals where they are the main contact, each of the latter labelled with the deal's name and linking to it. [SC5]
 - **R27.** Every stage change, from any screen, adds an entry "Moved from Proposal to Negotiation" to the deal's timeline, with the time it happened. [SC5]
 
@@ -119,7 +119,7 @@ Browser ── React app (Vite, port 5173)
            SQLite file: data/accountable.db
 ```
 
-- `npm run dev` uses `concurrently` to run `uv run uvicorn backend.app.main:app --port 8000` and `vite`. The frontend calls relative `/api/...` paths, so there's no CORS setup and no address to configure. The proxy points at `127.0.0.1`, and both ports are fixed: if one is taken, the app stops rather than moving to another.
+- `npm run dev` (`scripts/dev.mjs`) uses `concurrently` to run `uv run uvicorn backend.app.main:app --port 8000` and `vite`. The frontend calls relative `/api/...` paths, so there's no CORS setup and no address to configure. The proxy points at `127.0.0.1`, and both ports are fixed: if one is taken, the app stops rather than moving to another. The backend only answers requests addressed to `localhost` or `127.0.0.1`, so another website can't reach the data through a name of its own.
 - The database path comes from the `ACCOUNTABLE_DB` environment variable, defaulting to `data/accountable.db`. The `data/` folder is in `.gitignore`. Tests set it to their own file, for the test server and for every reset. The test reset refuses to run if the path isn't set or is the real one, the test servers never reuse one that's already running, and the tests stop if the health check doesn't report the test database.
 - SQLite runs with foreign keys turned on and WAL mode, so the reset and the running app don't trip over each other. A request that writes takes the write lock at its start (`BEGIN IMMEDIATE`, set through SQLAlchemy's connection events) and waits a few seconds for it if needed, so two writes can't work from the same old positions.
 - Creating the tables and adding the sample data is one transaction. The backend does it when the database has no tables, not when the file is missing.
@@ -159,6 +159,7 @@ frontend/
     shared/               API calls, formatting, styles, buttons, dialogs, data table
     sales/                the same six modules as the backend
 e2e/                      Playwright tests
+scripts/                  the start script behind npm run dev, and the Node.js version check
 data/                     SQLite file (ignored by git)
 ```
 
@@ -300,11 +301,11 @@ The app avoids sending requests it knows will be refused. The contact form alrea
 | Server data and caching | TanStack Query |
 | Tables | TanStack Table (server-side sorting and pagination) |
 | Forms and validation | React Hook Form with Zod |
-| Drag and drop | dnd-kit (sortable lists across columns) |
+| Drag and drop | dnd-kit (`@dnd-kit/core`). Its sortable add-on isn't needed: the board works out the landing place from where the cards are |
 | Charts | Recharts |
 | Dialogs, menus, selects | Radix UI primitives, styled with our own CSS |
 | Searchable pickers | Downshift |
-| Date picker | react-day-picker |
+| Date picker | React DayPicker (`@daypicker/react`) |
 | Fonts | Fontsource packages for Instrument Sans, Instrument Serif, JetBrains Mono |
 | Icons | Lucide |
 
@@ -336,8 +337,8 @@ Tables start sorted by name. Sorting ignores capitals, puts blanks last and stag
 
 **Pipeline.** Top to bottom:
 
-1. **Totals strip:** a Midnight panel with the number of open deals and how many are late, their total value, and their expected revenue in Sea Green. Beside them, one bar split by stage, with each stage's name and value under its part.
-2. **Board:** the four open stages as columns on a light grey background, then a fifth column holding Won above Lost. The board scrolls sideways if the window is narrow. Columns grow with their cards and the page scrolls, not each column.
+1. **Totals strip:** a Midnight panel with the number of open deals and how many are late, their total value, and their expected revenue in Sea Green. Beside them, one bar split by stage, with each stage's name and value in a row under it.
+2. **Board:** the four open stages as columns on a light grey background, then a fifth column holding Won above Lost. The board scrolls sideways if the window is narrow. Columns grow with their cards and the page scrolls, not each column. A column shows 50 cards at first, with a "Show more" button for the next 50, so dragging stays smooth with thousands of deals. The totals cover them all.
    - **Column heading:** a color dot, the stage name, the count and an add button (R31), with the column's value and expected revenue under it.
    - **Cards:** white and rounded. Each shows the deal name, the main contact's initials and the organization, the value in JetBrains Mono, a thin probability bar in the stage's color with the percentage, and the close date. A late card shows its date in Raspberry ink and a "Late" badge.
    - **Won and Lost:** white panels with "Last 90 days", the count, the value, the expected revenue, and a short list of deals (name, value, organization, close date), then a link to see all of them in the Deals table.
@@ -356,7 +357,7 @@ Charts have tooltips with the exact figure and month, light grid lines and no ch
 Chrome, Edge and Brave share the Chromium engine, Firefox has its own, and Safari uses WebKit. To keep all five working the same (R41):
 
 - Drag and drop uses dnd-kit, which works with pointer events rather than the browser's own drag and drop, so the board behaves the same in every browser.
-- Dates are picked with a date-picker component (react-day-picker inside a Radix popover) rather than the browser's own date input, which looks different in each browser, notably Safari.
+- Dates are picked with a date-picker component (React DayPicker inside a Radix popover) rather than the browser's own date input, which looks different in each browser, notably Safari.
 - Money, numbers and dates are formatted with the built-in `Intl` functions, which give the same output in all five.
 - Fonts are WOFF2 files from Fontsource, which all five support.
 - Only CSS and JavaScript features supported by all five are used; Vite's default build target already allows for this. Scrollbars are left as each browser draws them.

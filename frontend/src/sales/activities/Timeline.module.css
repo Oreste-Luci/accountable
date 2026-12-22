@@ -1,0 +1,118 @@
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.empty {
+  padding: 8px 0 4px;
+  color: var(--muted);
+}
+
+.entry,
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto 30px;
+  gap: 12px;
+  align-items: start;
+  padding: 9px 0;
+}
+
+/* The line that joins one entry to the next. */
+.list > li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 24px;
+  bottom: -24px;
+  left: 14px;
+  width: 2px;
+  background: var(--line);
+}
+
+.icon {
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+}
+
+.note {
+  background: var(--marigold-tint);
+  color: var(--marigold-ink);
+}
+
+.call {
+  background: var(--cerulean-tint);
+  color: var(--cerulean-ink);
+}
+
+.email {
+  background: var(--coral-tint);
+  color: var(--coral-ink);
+}
+
+.body {
+  padding-top: 4px;
+}
+
+.text {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.on {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.when {
+  padding-top: 6px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.stage {
+  align-items: center;
+  padding: 4px 0;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.stage .icon {
+  justify-self: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--page);
+}
+
+.stage .when {
+  padding-top: 0;
+}
+
+.followUp {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 5px 10px 5px 7px;
+  border-radius: 8px;
+  background: var(--well);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.overdue {
+  background: var(--raspberry-tint);
+  color: var(--raspberry-ink);
+}
+
+.done {
+  color: var(--muted);
+  text-decoration: line-through;
+}

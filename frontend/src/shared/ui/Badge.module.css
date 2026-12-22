@@ -1,0 +1,45 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.sea-green {
+  background: var(--sea-green-tint);
+  color: var(--sea-green-ink);
+}
+
+.marigold {
+  background: var(--marigold-tint);
+  color: var(--marigold-ink);
+}
+
+.coral {
+  background: var(--coral-tint);
+  color: var(--coral-ink);
+}
+
+.cerulean {
+  background: var(--cerulean-tint);
+  color: var(--cerulean-ink);
+}
+
+.raspberry {
+  background: var(--raspberry-tint);
+  color: var(--raspberry-ink);
+}
+
+.midnight {
+  background: var(--midnight-tint);
+  color: var(--midnight);
+}
+
+.lost {
+  background: var(--lost-tint);
+  color: var(--lost-ink);
+}

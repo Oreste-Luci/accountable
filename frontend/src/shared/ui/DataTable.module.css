@@ -1,0 +1,139 @@
+.panel {
+  padding: 16px 0 10px;
+  border-radius: 14px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px 14px;
+}
+
+.tools label {
+  background: var(--well);
+  box-shadow: none;
+}
+
+.tools label:focus-within {
+  box-shadow: var(--focus);
+}
+
+.add {
+  margin-left: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  padding: 8px 10px;
+  background: var(--well);
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.table td {
+  padding: 11px 10px;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table :is(th, td):first-child {
+  /* Fits a long word, so that names don't break in the middle of one. */
+  min-width: 120px;
+  padding-left: 20px;
+}
+
+@media (max-width: 1199px) {
+  .table :is(th, td) {
+    padding-inline: 8px;
+  }
+}
+
+.table tbody tr {
+  cursor: pointer;
+}
+
+.table tbody tr:hover {
+  background: var(--well);
+}
+
+.sort {
+  position: relative;
+  border-radius: 4px;
+  font-weight: inherit;
+  text-align: inherit;
+}
+
+/* Sits in the gap between columns, so sorting never moves the headings. */
+.sort svg {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 3px);
+  translate: 0 -50%;
+}
+
+.sort:hover,
+.table th[aria-sort] {
+  color: var(--midnight);
+}
+
+.table .number {
+  text-align: right;
+}
+
+.table td.number {
+  font-family: var(--mono);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.name {
+  color: var(--midnight);
+}
+
+.table .menu {
+  width: 52px;
+  padding: 4px 14px 4px 4px;
+  text-align: right;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.empty {
+  padding: 40px 20px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 8px 14px 0 20px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.foot span {
+  margin-right: 8px;
+}
